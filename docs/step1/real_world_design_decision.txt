@@ -1,0 +1,17 @@
+Real-World Design Decision
+
+IMPORTANT:
+The AI NEVER directly sends customer replies.
+Human approves first.
+
+Why?
+Because companies learned:
+    hallucinations are dangerous
+    refunds can be costly
+    legal mistakes happen
+    tone mistakes hurt brands
+
+This is called:
+Human-in-the-loop AI
+
+A critical enterprise pattern.

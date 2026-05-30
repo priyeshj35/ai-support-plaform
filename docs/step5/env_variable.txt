@@ -1,0 +1,12 @@
+Create:
+    backend/.env
+
+    OPENAI_API_KEY=your_key_here
+    DATABASE_URL=postgresql://admin:password@localhost:5432/support_ai
+
+Why .env matters
+Never hardcode:
+    API keys
+    DB credentials
+    secrets
+One of the first production engineering rules.

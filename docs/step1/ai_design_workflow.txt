@@ -1,0 +1,17 @@
+AI Workflow Design
+Example Flow
+
+                        Customer sends message
+                                ↓
+                        Backend stores message
+                                ↓
+                        Backend calls OpenAI Responses API
+                                ↓
+                        AI classifies:
+                        - category
+                        - priority
+                        - sentiment
+                                ↓
+                        AI reply suggestion generated
+                                ↓
+                        Agent sees recommendation

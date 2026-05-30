@@ -1,0 +1,22 @@
+MVP Goal
+Build an AI-powered customer support dashboard where:
+
+    Customers create support tickets
+    Support agents see tickets
+    AI suggests replies using Responses API
+    AI classifies ticket priority/category
+    Human agent can send final response
+
+This is already a real commercial product.
+
+MVP Features
+    Customer Side
+    Create ticket
+    View ticket status
+    Reply in thread
+    Support Agent Dashboard
+    View all tickets
+    Open conversation
+    AI-generated reply suggestions
+    AI ticket classification
+    Manual send/edit reply

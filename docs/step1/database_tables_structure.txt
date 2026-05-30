@@ -1,0 +1,47 @@
+MVP Database Design
+
+users
+    id
+    name
+    email
+    role
+    created_at
+
+tickets
+    id
+    title
+    status
+    priority
+    category
+    customer_id
+    assigned_to
+    created_at
+    updated_at
+
+messages
+    id
+    ticket_id
+    sender_id
+    content
+    is_ai_generated
+    created_at
+
+AI Logs (Most important)
+    id
+    ticket_id
+    prompt
+    response
+    tokens_used
+    latency_ms
+    created_at
+
+Why AI logs matter?
+Real companies need:
+    debugging
+    observability
+    prompt versioning
+    hallucination investigation
+    cost tracking
+
+Most beginners skip this.
+Production teams NEVER skip this.

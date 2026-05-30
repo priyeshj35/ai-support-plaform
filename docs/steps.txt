@@ -1,0 +1,16 @@
+STEP 1 — Define the MVP
+We need a small but realistic first version.
+
+Step 2 — Local Development Setup
+Backend and Frontend base Setup
+
+Step 3 - First Backend Application
+Fast API code and Backend Server
+
+STEP 4 — Setup PostgreSQL
+Using Docker for PostgreSQL
+
+STEP 5 — Environment Variables
+Base OpenAI API key and DB URL
+
+STEP 6 — Database Connection Layer

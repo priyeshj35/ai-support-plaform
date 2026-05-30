@@ -1,0 +1,7 @@
+-------------------------------*************----------------------------------
+Our goal is NOT:
+“make a chatbot demo”
+
+Our goal IS:
+“build a production-style AI SaaS platform step-by-step”
+-------------------------------*************----------------------------------

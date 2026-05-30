@@ -1,0 +1,36 @@
+Backend
+Create backend
+    mkdir ai-support-platform
+    cd ai-support-platform
+    mkdir backend
+    cd backend
+
+Create virtual environment
+    python -m venv venv
+
+Activate
+    Mac/Linux
+        source venv/bin/activate
+    Windows
+        venv\Scripts\activate
+
+Install Dependecies
+    pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv openai pydantic
+
+Create requirements.txt
+    pip freeze > requirements.txt
+
+Frontend Setup
+    In project root:
+        npx create-next-app@latest frontend
+
+        Choose:
+            TypeScript → Yes
+            App Router → Yes
+            Tailwind → Yes
+
+Project Structure After Setup
+    ai-support-platform/
+        ├── backend/
+        └── frontend/
+        

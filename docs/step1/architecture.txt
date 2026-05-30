@@ -1,0 +1,50 @@
+                        ┌─────────────────────┐
+                        │     Frontend        │
+                        │  Next.js App Router │
+                        └──────────┬──────────┘
+                                │ REST/HTTP
+                                ▼
+                        ┌─────────────────────┐
+                        │      Backend        │
+                        │  FastAPI / Node API │
+                        └──────────┬──────────┘
+                                │
+                            ┌──────┴───────┐
+                            ▼              ▼
+                        ┌──────────┐   ┌─────────────┐
+                        │PostgreSQL│   │ OpenAI API  │
+                        └──────────┘   └─────────────┘
+
+Why this architecture?
+Because this is what many SaaS companies actually use:
+    simple
+    scalable
+    maintainable
+    production-ready
+    easy to evolve later
+
+Tech Stack (Chosen Carefully)
+        Layer	            Technology	                Why
+        Frontend	    Next.js	Modern          SaaS standard
+        Backend	        FastAPI	                Clean AI integrations
+        Database	    PostgreSQL	            Production-grade relational DB
+        ORM	            SQLAlchemy	            Mature ecosystem
+        Auth	        Clerk/Auth.js later	    Keep MVP simple first
+        AI	            OpenAI Responses API	Core learning objective
+        Deployment	    Docker                  Real-world workflow
+-------------------------------*************----------------------------------
+Why FastAPI?
+Excellent for:
+    async APIs
+    AI workloads
+    streaming
+    background tasks
+    typed validation
+    OpenAPI docs
+
+Many AI startups use:
+    FastAPI
+    Django
+    Node/NestJS
+
+FastAPI is ideal for learning architecture clearly.

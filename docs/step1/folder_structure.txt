@@ -1,0 +1,22 @@
+Folder Structure
+backend/
+├── app/
+│   ├── api/
+│   ├── services/
+│   ├── models/
+│   ├── schemas/
+│   ├── ai/
+│   ├── db/
+│   ├── core/
+│   └── main.py
+│
+├── requirements.txt
+├── .env
+└── Dockerfile
+
+frontend/
+├── app/
+├── components/
+├── lib/
+├── services/
+└── types/

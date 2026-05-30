@@ -1,0 +1,10 @@
+AI Features (Phase 1)
+Using:
+    OpenAI Responses API
+
+We implement:
+    reply generation
+    ticket summarization
+    sentiment analysis
+    priority classification
+NO agents yet.

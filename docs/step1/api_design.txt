@@ -1,0 +1,15 @@
+API Design
+Core Endpoints
+
+Tickets
+    POST   /tickets
+    GET    /tickets
+    GET    /tickets/{id}
+
+Messages
+    POST   /tickets/{id}/messages
+
+AI
+    POST /ai/suggest-reply
+    POST /ai/classify-ticket
+    POST /ai/summarize-ticket

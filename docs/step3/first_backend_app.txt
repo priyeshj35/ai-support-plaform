@@ -1,0 +1,26 @@
+Create
+    backend/app/main.py
+
+Code
+    from fastapi import FastAPI
+    app = FastAPI()
+    @app.get("/")
+    async def root():
+        return {"message": "AI Support Platform API"}
+
+Run Server
+    uvicorn app.main:app --reload
+
+Visit: http://127.0.0.1:8000
+
+Swagger docs
+    http://127.0.0.1:8000/docs
+
+Why Swagger matters
+FastAPI auto-generates API docs.
+
+Real engineering benefit:
+    frontend/backend coordination
+    API testing
+    QA workflows
+    integrations
