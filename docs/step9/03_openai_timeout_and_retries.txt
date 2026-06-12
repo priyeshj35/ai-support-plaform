@@ -1,0 +1,48 @@
+OpenAI Timeout and Retries
+--------------------------
+
+Updated:
+
+    backend/.env.example
+    backend/app/core/config.py
+    backend/app/ai/client.py
+
+New environment variables:
+
+    OPENAI_TIMEOUT_SECONDS=30
+    OPENAI_MAX_RETRIES=2
+
+Why timeout matters
+
+Without a timeout, a request may hang longer than the user expects.
+
+In production this can cause:
+    slow APIs
+    stuck workers
+    poor user experience
+    harder incident debugging
+
+Why retries matter
+
+External providers can fail temporarily.
+
+Retries help with short-lived issues like:
+    network hiccups
+    transient provider errors
+    rate-limit backoff handled by the SDK
+
+Current client creation
+
+The OpenAI client is created with:
+
+    timeout=settings.openai_timeout_seconds
+    max_retries=settings.openai_max_retries
+
+Why keep these in config?
+
+Different environments may need different values:
+    local development
+    staging
+    production
+
+We should not hardcode operational behavior deep inside route files.

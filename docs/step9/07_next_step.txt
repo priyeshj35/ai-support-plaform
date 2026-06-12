@@ -1,0 +1,28 @@
+What we build next
+------------------
+
+Recommended next step:
+
+    STEP 10 - Database Migrations with Alembic
+
+Why migrations now?
+
+We are reaching the point where the data model will need to evolve.
+
+Possible upcoming schema changes:
+    ticket sentiment
+    AI log operation type
+    AI log prompt version
+    AI log success/failure status
+    provider request ID
+    knowledge base document tables
+
+Without migrations, changing models can break existing local databases.
+
+Alembic will let us:
+    version schema changes
+    upgrade databases predictably
+    rollback when needed
+    teach production database discipline
+
+After migrations, we can safely add richer observability fields.

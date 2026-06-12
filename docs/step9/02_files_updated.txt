@@ -1,0 +1,34 @@
+Files updated in this step
+--------------------------
+
+Updated:
+
+    backend/.env.example
+    backend/app/core/config.py
+    backend/app/ai/client.py
+    backend/app/api/routes/ai.py
+    backend/app/services/ticket_ai_service.py
+    backend/tests/test_ai_routes.py
+
+Created:
+
+    docs/step9/01_step9_goal.txt
+    docs/step9/02_files_updated.txt
+    docs/step9/03_openai_timeout_and_retries.txt
+    docs/step9/04_ai_log_read_endpoints.txt
+    docs/step9/05_failure_logging.txt
+    docs/step9/06_tests_and_verification.txt
+    docs/step9/07_next_step.txt
+
+Important design choice
+
+We did not add new database columns in this step.
+
+Why?
+
+The project does not have Alembic migrations yet.
+Changing the SQLAlchemy model would not automatically update an existing SQLite or PostgreSQL table.
+
+So this step improves reliability and observability without changing the database schema.
+
+Schema changes should be done in a dedicated migration step.

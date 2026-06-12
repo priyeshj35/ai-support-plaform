@@ -1,0 +1,47 @@
+AI Log Read Endpoints
+---------------------
+
+Updated:
+
+    backend/app/api/routes/ai.py
+    backend/app/services/ticket_ai_service.py
+
+New endpoints:
+
+    GET /api/ai/logs
+    GET /api/ai/logs?ticket_id=1
+    GET /api/ai/logs/{ai_log_id}
+
+What they do
+
+GET /api/ai/logs
+
+    Returns all AI logs, newest first.
+
+GET /api/ai/logs?ticket_id=1
+
+    Returns AI logs for one ticket.
+
+GET /api/ai/logs/{ai_log_id}
+
+    Returns one AI log by ID.
+
+Why read-only?
+
+AI logs are audit/debug records.
+For now, users should not update or delete them through the API.
+
+What each log contains
+
+    id
+    ticket_id
+    prompt
+    response
+    tokens_used
+    latency_ms
+    created_at
+
+Production note
+
+In a real product, AI log access would require admin or internal support permissions.
+We have not added auth yet, so these endpoints are open in the local MVP.

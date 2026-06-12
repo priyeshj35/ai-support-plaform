@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{BACKEND_DIR / 'support_ai.db'}"
     openai_api_key: str | None = None
     openai_model: str = "gpt-5.5"
+    openai_timeout_seconds: float = 30
+    openai_max_retries: int = 2
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",

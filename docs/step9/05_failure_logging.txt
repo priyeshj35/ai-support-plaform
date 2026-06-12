@@ -1,0 +1,48 @@
+Failure Logging
+---------------
+
+Updated:
+
+    backend/app/services/ticket_ai_service.py
+
+Previous behavior
+
+If the OpenAI provider failed, the API returned:
+
+    502 Bad Gateway
+
+but no AI log was saved for that failed request.
+
+New behavior
+
+If the provider call fails after the ticket context is built:
+
+    an ai_logs row is saved
+    response is set to ERROR: <ExceptionType>
+    tokens_used is null
+    latency_ms is recorded
+    API still returns a safe 502 response
+
+Example log response field:
+
+    ERROR: RuntimeError
+
+Why not store full exception messages?
+
+Provider errors can contain sensitive details:
+    request IDs
+    account details
+    raw payload fragments
+    infrastructure information
+
+For now we store only the exception type.
+
+Production improvement later
+
+Later we can add:
+    internal error codes
+    request IDs
+    redacted provider metadata
+    structured error fields
+
+But that should be designed deliberately.

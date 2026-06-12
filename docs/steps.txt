@@ -39,3 +39,14 @@ Includes:
     ticket summary endpoint
     AI logs for every AI call
     mocked tests that do not call OpenAI
+
+STEP 9 - AI Reliability and Observability
+Improves the first AI integration with safer provider settings and AI log inspection.
+
+Includes:
+    OpenAI timeout configuration
+    OpenAI retry configuration
+    AI log list endpoint
+    AI log detail endpoint
+    safe failure logging for provider errors
+    mocked tests for AI log and failure behavior

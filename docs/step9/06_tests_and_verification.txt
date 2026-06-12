@@ -1,0 +1,42 @@
+Tests and Verification
+----------------------
+
+Updated:
+
+    backend/tests/test_ai_routes.py
+
+New test coverage
+
+AI log read behavior:
+
+    after reply suggestion, logs can be listed by ticket_id
+    a single AI log can be fetched by id
+
+Provider failure behavior:
+
+    fake OpenAI client raises RuntimeError
+    API returns 502
+    AI log is saved
+    response contains ERROR: RuntimeError
+    tokens_used is null
+
+Run tests from project root:
+
+    backend\venv\Scripts\python.exe -m pytest backend\tests -q
+
+Expected:
+
+    6 passed
+
+Syntax/import verification:
+
+    Parsed 36 project Python files successfully
+
+Known warning
+
+Pytest shows a warning from FastAPI/Starlette TestClient internals:
+
+    StarletteDeprecationWarning
+
+This warning is from installed package internals, not our app code.
+The tests still pass.

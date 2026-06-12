@@ -1,0 +1,34 @@
+STEP 9 - AI Reliability and Observability
+-----------------------------------------
+
+What we are building
+
+In this step we make the first AI integration easier to operate and debug.
+
+We add:
+    OpenAI timeout configuration
+    OpenAI retry configuration
+    read-only AI log endpoints
+    safe logging for failed provider calls
+    tests for observability behavior
+
+Why this step matters
+
+AI features are harder to debug than normal deterministic code.
+
+When an AI response is bad, slow, or missing, we need to answer:
+    what prompt was sent?
+    what did the model return?
+    how long did it take?
+    were tokens reported?
+    did the provider fail?
+    which ticket caused the call?
+
+This is why we added AI logs in the original schema.
+
+Real-world lesson
+
+Do not wait until production to add AI observability.
+
+The first AI feature should already produce useful logs.
+Otherwise every future AI issue becomes guesswork.

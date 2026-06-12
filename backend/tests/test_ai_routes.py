@@ -40,6 +40,15 @@ class FakeOpenAIClient:
     responses = FakeResponsesResource()
 
 
+class FailingResponsesResource:
+    def create(self, **kwargs: Any) -> FakeResponse:
+        raise RuntimeError("provider unavailable")
+
+
+class FailingOpenAIClient:
+    responses = FailingResponsesResource()
+
+
 def create_ticket(client: TestClient) -> int:
     user_response = client.post(
         "/api/users",
@@ -77,6 +86,16 @@ def test_ai_reply_suggestion_logs_response(client: TestClient, monkeypatch: Any)
     assert body["ai_log_id"] > 0
     assert body["tokens_used"] == 42
     assert "login issue" in body["suggestion"]
+
+    logs_response = client.get("/api/ai/logs", params={"ticket_id": ticket_id})
+    assert logs_response.status_code == 200
+    logs = logs_response.json()
+    assert len(logs) == 1
+    assert logs[0]["id"] == body["ai_log_id"]
+
+    log_response = client.get(f"/api/ai/logs/{body['ai_log_id']}")
+    assert log_response.status_code == 200
+    assert "login issue" in log_response.json()["response"]
 
 
 def test_ai_classification_updates_ticket(client: TestClient, monkeypatch: Any) -> None:
@@ -120,3 +139,20 @@ def test_ai_endpoint_reports_missing_openai_key(client: TestClient, monkeypatch:
 
     assert response.status_code == 503
     assert "OPENAI_API_KEY" in response.json()["detail"]
+
+
+def test_ai_provider_failure_is_logged_safely(client: TestClient, monkeypatch: Any) -> None:
+    monkeypatch.setattr(ticket_ai_service, "get_openai_client", lambda: FailingOpenAIClient())
+    ticket_id = create_ticket(client)
+
+    response = client.post("/api/ai/suggest-reply", json={"ticket_id": ticket_id})
+
+    assert response.status_code == 502
+    assert response.json()["detail"] == "AI provider request failed."
+
+    logs_response = client.get("/api/ai/logs", params={"ticket_id": ticket_id})
+    assert logs_response.status_code == 200
+    logs = logs_response.json()
+    assert len(logs) == 1
+    assert logs[0]["response"] == "ERROR: RuntimeError"
+    assert logs[0]["tokens_used"] is None

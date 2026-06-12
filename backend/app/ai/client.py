@@ -14,4 +14,8 @@ def get_openai_client() -> OpenAI:
     settings = get_settings()
     if not settings.openai_api_key:
         raise OpenAIConfigurationError("OPENAI_API_KEY is not configured.")
-    return OpenAI(api_key=settings.openai_api_key)
+    return OpenAI(
+        api_key=settings.openai_api_key,
+        timeout=settings.openai_timeout_seconds,
+        max_retries=settings.openai_max_retries,
+    )

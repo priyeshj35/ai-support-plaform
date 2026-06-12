@@ -20,6 +20,10 @@ class TicketNotFoundError(ValueError):
     pass
 
 
+class AILogNotFoundError(ValueError):
+    pass
+
+
 def build_ticket_context(ticket: Ticket) -> str:
     message_lines = []
     for message in ticket.messages:
@@ -58,21 +62,34 @@ def run_and_log_ai_call(
 ) -> tuple[T, AILog]:
     client = get_openai_client()
     started_at = perf_counter()
-    result, tokens_used = call(client, prompt)
-    latency_ms = int((perf_counter() - started_at) * 1000)
+    try:
+        result, tokens_used = call(client, prompt)
+    except Exception as exc:
+        latency_ms = int((perf_counter() - started_at) * 1000)
+        ai_log = AILog(
+            ticket_id=ticket.id,
+            prompt=prompt,
+            response=f"ERROR: {type(exc).__name__}",
+            tokens_used=None,
+            latency_ms=latency_ms,
+        )
+        db.add(ai_log)
+        db.commit()
+        raise
+    else:
+        latency_ms = int((perf_counter() - started_at) * 1000)
+        ai_log = AILog(
+            ticket_id=ticket.id,
+            prompt=prompt,
+            response=json.dumps(result) if isinstance(result, dict) else str(result),
+            tokens_used=tokens_used,
+            latency_ms=latency_ms,
+        )
+        db.add(ai_log)
+        db.commit()
+        db.refresh(ai_log)
 
-    ai_log = AILog(
-        ticket_id=ticket.id,
-        prompt=prompt,
-        response=json.dumps(result) if isinstance(result, dict) else str(result),
-        tokens_used=tokens_used,
-        latency_ms=latency_ms,
-    )
-    db.add(ai_log)
-    db.commit()
-    db.refresh(ai_log)
-
-    return result, ai_log
+        return result, ai_log
 
 
 def generate_reply_suggestion(db: Session, ticket_id: int) -> tuple[str, AILog]:
@@ -98,3 +115,17 @@ def generate_ticket_classification(db: Session, ticket_id: int) -> tuple[dict[st
     db.refresh(ai_log)
 
     return classification, ai_log
+
+
+def list_ai_logs(db: Session, ticket_id: int | None = None) -> list[AILog]:
+    query = select(AILog).order_by(AILog.created_at.desc())
+    if ticket_id is not None:
+        query = query.where(AILog.ticket_id == ticket_id)
+    return list(db.scalars(query))
+
+
+def get_ai_log(db: Session, ai_log_id: int) -> AILog:
+    ai_log = db.get(AILog, ai_log_id)
+    if ai_log is None:
+        raise AILogNotFoundError("AI log not found.")
+    return ai_log
