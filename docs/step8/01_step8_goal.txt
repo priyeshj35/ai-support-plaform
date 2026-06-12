@@ -1,0 +1,64 @@
+STEP 8 - First AI Integration Layer
+-----------------------------------
+
+What we are building
+
+In this step we add the first OpenAI-powered backend features.
+
+We create:
+    AI module structure
+    OpenAI client wrapper
+    support assistant prompts
+    AI service layer
+    AI API routes
+    AI response schemas
+    mocked tests for AI endpoints
+
+Features added:
+    suggest reply
+    classify ticket
+    summarize ticket
+
+Why this step matters
+
+This is the first point where the normal SaaS backend connects to an LLM.
+
+Important:
+
+We do not put OpenAI calls directly inside route files.
+
+Instead we split responsibilities:
+
+    routes
+        HTTP request and response handling
+
+    services
+        business logic, database reads, database writes, AI logs
+
+    ai
+        OpenAI client, prompts, Responses API calls
+
+Why?
+
+This keeps the app maintainable.
+Later we can add:
+    retries
+    streaming
+    prompt versions
+    tool calling
+    RAG
+    evals
+    agents
+
+without rewriting every route.
+
+Real-world lesson
+
+The first AI integration should be boring and observable.
+
+It should:
+    accept clear input
+    call the model through one boundary
+    log prompt, response, tokens, and latency
+    return structured data when automation depends on it
+    keep humans in control of customer-facing replies

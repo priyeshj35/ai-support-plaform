@@ -1,0 +1,75 @@
+AI Service Layer
+----------------
+
+Created:
+
+    backend/app/services/ticket_ai_service.py
+
+What it does
+
+    fetch ticket with messages
+    build ticket context
+    call AI module
+    measure latency
+    save AI log
+    update ticket classification when needed
+
+Why service layer?
+
+Routes should not know the details of:
+    prompt formatting
+    OpenAI client creation
+    token logging
+    latency measurement
+    database updates after classification
+
+The route should only handle HTTP.
+
+Ticket context
+
+The service creates a plain text context like:
+
+    Ticket ID
+    Title
+    Description
+    Status
+    Priority
+    Category
+    Messages
+
+Why?
+
+The model needs enough information to answer, classify, or summarize.
+
+Later this context builder can become smarter:
+    include customer account info
+    include previous tickets
+    include RAG results
+    limit old messages
+    redact sensitive data
+
+AI logs
+
+Every AI call creates an ai_logs row with:
+
+    ticket_id
+    prompt
+    response
+    tokens_used
+    latency_ms
+
+Why?
+
+This gives us basic observability from the beginning.
+
+Classification side effect
+
+The classification endpoint updates:
+
+    ticket.category
+    ticket.priority
+
+It does not update sentiment yet because the database does not have a sentiment field.
+
+This is intentional for now.
+We can add sentiment in a later migration step.

@@ -1,0 +1,50 @@
+What we build next
+------------------
+
+Next we should add the first AI service layer.
+
+Important:
+
+We should not put OpenAI calls directly inside route files.
+
+Better structure:
+
+    backend/app/ai/
+        client.py
+        prompts.py
+        support_assistant.py
+
+    backend/app/services/
+        ticket_ai_service.py
+
+Why?
+
+Routes should handle HTTP.
+Services should handle business logic.
+AI modules should handle model calls, prompts, and parsing.
+
+Next AI endpoints
+
+    POST /api/ai/suggest-reply
+    POST /api/ai/classify-ticket
+    POST /api/ai/summarize-ticket
+
+What each endpoint should do
+
+suggest-reply:
+    Generate a draft response for a support agent.
+    The AI should not send it directly to the customer.
+
+classify-ticket:
+    Return structured values:
+        category
+        priority
+        sentiment
+
+summarize-ticket:
+    Summarize long ticket threads for agents.
+
+Production lesson
+
+The next step introduces the OpenAI Responses API.
+But we will keep it behind a clean service boundary so the rest of the app does not depend directly on OpenAI SDK details.

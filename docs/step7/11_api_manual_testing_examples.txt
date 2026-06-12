@@ -1,0 +1,117 @@
+Manual API Testing Examples
+---------------------------
+
+You can test these from Swagger:
+
+    http://127.0.0.1:8000/docs
+
+1. Create customer user
+
+Endpoint:
+
+    POST /api/users
+
+Body:
+
+    {
+      "name": "Demo Customer",
+      "email": "demo@example.com",
+      "role": "customer"
+    }
+
+Expected:
+
+    201 Created
+
+2. Create support agent
+
+Endpoint:
+
+    POST /api/users
+
+Body:
+
+    {
+      "name": "Support Agent",
+      "email": "agent@example.com",
+      "role": "agent"
+    }
+
+Expected:
+
+    201 Created
+
+3. Create ticket
+
+Endpoint:
+
+    POST /api/tickets
+
+Body:
+
+    {
+      "title": "Cannot login",
+      "description": "Login fails after password reset.",
+      "customer_id": 1,
+      "priority": "medium",
+      "category": "technical"
+    }
+
+Expected:
+
+    201 Created
+
+4. Add message to ticket
+
+Endpoint:
+
+    POST /api/tickets/1/messages
+
+Body:
+
+    {
+      "sender_id": 1,
+      "content": "Can someone help me with this?",
+      "is_ai_generated": false
+    }
+
+Expected:
+
+    201 Created
+
+5. Fetch ticket detail
+
+Endpoint:
+
+    GET /api/tickets/1
+
+Expected:
+
+    Ticket details with messages included.
+
+6. Update ticket
+
+Endpoint:
+
+    PATCH /api/tickets/1
+
+Body:
+
+    {
+      "status": "in_progress",
+      "assigned_to": 2
+    }
+
+Expected:
+
+    200 OK
+
+7. Filter open tickets
+
+Endpoint:
+
+    GET /api/tickets?status=open
+
+Expected:
+
+    List of open tickets.

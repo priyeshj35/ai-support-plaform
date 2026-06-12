@@ -1,0 +1,77 @@
+Docker PostgreSQL and Git Ignore
+--------------------------------
+
+PostgreSQL setup
+
+Created:
+
+    docker-compose.yml
+
+Service:
+
+    postgres
+
+Image:
+
+    postgres:16
+
+Database config:
+
+    POSTGRES_USER=admin
+    POSTGRES_PASSWORD=password
+    POSTGRES_DB=support_ai
+
+Port:
+
+    5432:5432
+
+Volume:
+
+    postgres_data
+
+Why Docker?
+
+Docker gives every developer the same database setup.
+It avoids local setup differences.
+
+Run PostgreSQL
+
+From the project root:
+
+    docker compose up -d
+
+Stop PostgreSQL
+
+    docker compose down
+
+Stop and remove database data
+
+    docker compose down -v
+
+Be careful:
+
+    -v deletes the database volume.
+
+Git ignore
+
+Created:
+
+    .gitignore
+
+Ignored files include:
+
+    __pycache__/
+    *.py[cod]
+    backend/venv/
+    backend/.env
+    backend/*.db
+    support_ai.db
+    .env
+
+Why?
+
+We should not commit:
+    virtual environments
+    secrets
+    local database files
+    Python cache files

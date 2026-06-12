@@ -1,0 +1,89 @@
+Prompts and Responses API
+-------------------------
+
+Prompt file
+
+Created:
+
+    backend/app/ai/prompts.py
+
+Prompts added:
+
+    SUPPORT_ASSISTANT_INSTRUCTIONS
+    CLASSIFICATION_INSTRUCTIONS
+    SUMMARY_INSTRUCTIONS
+
+Why split prompts into their own file?
+
+Prompts are product behavior.
+They will evolve separately from HTTP routing and database code.
+
+Keeping them isolated makes it easier to:
+    version prompts
+    review prompt changes
+    run evals
+    compare model behavior
+
+Responses API usage
+
+Created:
+
+    backend/app/ai/support_assistant.py
+
+The code uses:
+
+    client.responses.create(...)
+
+For text output:
+
+    response.output_text
+
+For structured classification:
+
+    text={
+        "format": {
+            "type": "json_schema",
+            "name": "ticket_classification",
+            "strict": True,
+            "schema": ...
+        }
+    }
+
+Why structured output for classification?
+
+Classification drives application behavior.
+The backend should not parse random text like:
+
+    "This seems kind of urgent and maybe billing."
+
+Instead the model must return predictable JSON:
+
+    category
+    priority
+    sentiment
+    reasoning
+
+Current classification schema
+
+    category
+        one of the TicketCategory enum values
+
+    priority
+        one of the TicketPriority enum values
+
+    sentiment
+        positive, neutral, confused, frustrated, angry
+
+    reasoning
+        short explanation
+
+Important limitation
+
+The ticket table currently stores:
+    category
+    priority
+
+It does not yet store:
+    sentiment
+
+So sentiment is returned from the AI endpoint and stored in AI logs, but not yet saved as a ticket column.

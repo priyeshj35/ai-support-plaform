@@ -1,0 +1,33 @@
+What we build next
+------------------
+
+Next we should improve the AI integration from "works" to "more production-like".
+
+Recommended next step:
+
+    STEP 9 - AI Reliability and Observability
+
+Possible improvements:
+
+    add explicit AI log read endpoint
+    add prompt version field to AI logs
+    add provider error details safely
+    add sentiment column or separate ticket_insights table
+    add retry and timeout policy
+    add streaming reply suggestion endpoint
+    add model cost tracking
+    add eval examples for classification quality
+
+Why not jump to RAG yet?
+
+We should first make the simple AI calls observable and reliable.
+
+Then RAG becomes easier to debug because we can separate:
+    bad retrieval
+    bad prompt
+    bad model output
+    bad application logic
+
+Production lesson
+
+Do not add complexity until the simple version is measurable.

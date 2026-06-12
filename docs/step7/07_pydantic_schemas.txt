@@ -1,0 +1,56 @@
+Pydantic Schemas
+----------------
+
+Created schema files:
+
+    backend/app/schemas/user.py
+    backend/app/schemas/ticket.py
+    backend/app/schemas/message.py
+    backend/app/schemas/ai_log.py
+
+What schemas do
+
+Schemas define API request and response shapes.
+
+They protect the application from invalid data and make the API easier to understand.
+
+User schemas
+
+    UserCreate
+    UserRead
+
+Ticket schemas
+
+    TicketCreate
+    TicketUpdate
+    TicketRead
+    TicketDetail
+
+Why TicketDetail?
+
+List views do not need all messages.
+Detail views do.
+
+This keeps APIs efficient.
+
+Message schemas
+
+    MessageCreate
+    MessageRead
+
+AI log schemas
+
+    AILogCreate
+    AILogRead
+
+These are ready for the upcoming OpenAI integration.
+
+Important Pydantic setting
+
+Read schemas use:
+
+    model_config = {"from_attributes": True}
+
+Why?
+
+This lets Pydantic create responses directly from SQLAlchemy model objects.

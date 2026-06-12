@@ -1,0 +1,58 @@
+Database Connection Layer
+-------------------------
+
+Created:
+
+    backend/app/db/database.py
+
+What it contains
+
+    engine
+    SessionLocal
+    Base
+    get_db()
+
+engine
+
+The SQLAlchemy engine manages database connections.
+
+It is created from:
+
+    settings.database_url
+
+SessionLocal
+
+The session factory creates database sessions for API requests.
+
+Each request gets a session.
+The session is closed after the request finishes.
+
+get_db()
+
+This FastAPI dependency is used in routes:
+
+    db: Session = Depends(get_db)
+
+Why this pattern?
+
+It makes database access explicit and testable.
+It also prevents sessions from staying open forever.
+
+SQLite support
+
+The database layer includes special handling for SQLite:
+
+    check_same_thread=False
+
+For in-memory SQLite tests, it also uses:
+
+    StaticPool
+
+Why?
+
+Without StaticPool, each request may see a different empty in-memory database.
+That causes errors like:
+
+    no such table: users
+
+This was discovered during verification and fixed immediately.

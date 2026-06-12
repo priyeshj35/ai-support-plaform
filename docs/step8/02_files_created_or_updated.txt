@@ -1,0 +1,46 @@
+Files created or updated in this step
+------------------------------------
+
+Created:
+
+    backend/app/ai/__init__.py
+    backend/app/ai/client.py
+    backend/app/ai/prompts.py
+    backend/app/ai/support_assistant.py
+
+    backend/app/services/__init__.py
+    backend/app/services/ticket_ai_service.py
+
+    backend/app/api/routes/ai.py
+
+    backend/app/schemas/ai.py
+
+    backend/tests/conftest.py
+    backend/tests/test_ai_routes.py
+
+Updated:
+
+    backend/.env.example
+    backend/app/core/config.py
+    backend/app/api/router.py
+    backend/tests/test_api_smoke.py
+
+Why these files exist
+
+    backend/app/ai/
+        OpenAI-specific code and prompts.
+
+    backend/app/services/
+        Business logic that connects tickets, messages, AI calls, and AI logs.
+
+    backend/app/api/routes/ai.py
+        HTTP endpoints for AI features.
+
+    backend/app/schemas/ai.py
+        Pydantic request and response models for AI endpoints.
+
+    backend/tests/test_ai_routes.py
+        Tests AI endpoint behavior without calling the real OpenAI API.
+
+    backend/tests/conftest.py
+        Shared test database and TestClient setup.

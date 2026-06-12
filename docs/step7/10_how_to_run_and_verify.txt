@@ -1,0 +1,128 @@
+How to Run and Verify
+---------------------
+
+Create virtual environment
+
+From project root:
+
+    python -m venv backend\venv
+
+Activate virtual environment
+
+Windows PowerShell may block activation scripts depending on your execution policy.
+
+Option 1 - Run without activating:
+
+    backend\venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend
+
+Option 2 - Allow Local Scripts
+
+    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+    Y
+    backend\venv\Scripts\Activate.ps1
+    python -m uvicorn app.main:app --reload --app-dir backend
+
+Git Bash:
+
+From project root:
+
+    source backend/venv/Scripts/activate
+
+Then run:
+
+    python -m uvicorn app.main:app --reload --app-dir backend
+
+If you cd into backend first:
+
+    cd backend
+    source venv/Scripts/activate
+    python -m uvicorn app.main:app --reload
+
+
+Install dependencies
+
+    backend\venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+
+If the venv is activated, use:
+
+    python -m pip install -r backend\requirements.txt
+
+or, from inside backend:
+
+    python -m pip install -r requirements.txt
+
+Create environment file
+
+Copy:
+
+    backend/.env.example
+
+to:
+
+    backend/.env
+
+Start PostgreSQL
+
+    docker compose up -d
+
+Run backend
+
+From project root:
+
+    backend\venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend
+
+Open API
+
+    http://127.0.0.1:8000
+
+Open Swagger docs
+
+    http://127.0.0.1:8000/docs
+
+Health check
+
+    http://127.0.0.1:8000/api/health
+
+Expected response:
+
+    {"status":"ok"}
+
+Verification done in this step
+
+1. Python syntax parse
+
+    Parsed all backend Python files successfully.
+
+2. FastAPI app import
+
+    Imported app.main successfully.
+
+3. Automated pytest smoke test with SQLite in-memory database
+
+    create user      -> 201
+    create ticket    -> 201
+    create message   -> 201
+    fetch ticket     -> 200
+
+Run tests:
+
+    backend\venv\Scripts\python.exe -m pytest backend\tests -q
+
+Expected:
+
+    1 passed
+
+Why smoke test before full tests?
+
+At this early stage it quickly proves:
+    app imports
+    routes are connected
+    database tables work
+    relationships work
+    request and response schemas work
+
+This smoke test is now saved as:
+
+    backend/tests/test_api_smoke.py
+
+Later we should add more tests for validation errors, ticket assignment, AI logging, and AI endpoint behavior.

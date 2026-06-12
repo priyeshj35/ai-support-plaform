@@ -1,0 +1,43 @@
+STEP 7 - Backend Foundation, Database Models, and CRUD APIs
+-----------------------------------------------------------
+
+What we are building
+
+In this step we turn the project from documentation into a real backend app.
+
+We create:
+    FastAPI application structure
+    SQLAlchemy database connection layer
+    database models
+    Pydantic schemas
+    CRUD APIs for users, tickets, and messages
+    PostgreSQL docker-compose file
+    local environment example
+    basic verification workflow
+
+Why this step matters
+
+Before adding AI, we need a normal production-style SaaS backend.
+
+This is important because AI features need reliable application data:
+    users
+    tickets
+    messages
+    ticket state
+    AI logs
+
+If the normal product foundation is weak, AI features become hard to debug.
+
+Real-world lesson
+
+Most production AI applications are not just prompts.
+They are regular software systems with AI added carefully.
+
+The order matters:
+    1. Build the core product data model.
+    2. Build reliable CRUD APIs.
+    3. Add observability.
+    4. Then integrate AI.
+
+In this project, AI will assist the support workflow.
+It should not replace the basic ticketing system.

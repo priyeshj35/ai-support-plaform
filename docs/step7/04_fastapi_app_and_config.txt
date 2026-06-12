@@ -1,0 +1,82 @@
+FastAPI App and Configuration
+-----------------------------
+
+Main application file
+
+Created:
+
+    backend/app/main.py
+
+Purpose:
+
+    Create the FastAPI app.
+    Include all API routes.
+    Create database tables on startup for local learning.
+
+Important code idea:
+
+    app = FastAPI(title="AI Support Platform API", lifespan=lifespan)
+
+This names the application in Swagger docs.
+The lifespan function runs startup work using FastAPI's current recommended API.
+
+Startup table creation
+
+For now the app runs:
+
+    Base.metadata.create_all(bind=engine)
+
+Why?
+
+This creates database tables automatically when the app starts.
+It is useful for learning and fast local development.
+
+Production note
+
+In a real production app, we would use Alembic migrations instead.
+
+Why not Alembic yet?
+
+At this stage the goal is to learn:
+    models
+    relationships
+    API flow
+    database sessions
+
+Once the schema becomes stable, migrations are the correct next upgrade.
+
+Configuration file
+
+Created:
+
+    backend/app/core/config.py
+
+Purpose:
+
+    Load environment variables.
+    Provide typed settings.
+    Avoid hardcoding secrets and database URLs.
+
+The app currently supports:
+
+    database_url
+    openai_api_key
+
+Development fallback
+
+If DATABASE_URL is missing, the app defaults to:
+
+    sqlite:///backend/support_ai.db
+
+Why?
+
+This lets beginners run the backend even before PostgreSQL is ready.
+For the real app, PostgreSQL remains the intended database.
+
+Why the fallback path is inside backend
+
+The fallback database is created in:
+
+    backend/support_ai.db
+
+This keeps local backend artifacts near the backend app instead of creating database files in whichever folder the command happened to run from.

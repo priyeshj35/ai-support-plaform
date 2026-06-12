@@ -1,0 +1,62 @@
+API Routes
+----------
+
+Created:
+
+    backend/app/api/router.py
+    backend/app/api/routes/health.py
+    backend/app/api/routes/users.py
+    backend/app/api/routes/tickets.py
+    backend/app/api/routes/messages.py
+
+API prefix
+
+All API routes are mounted under:
+
+    /api
+
+Health route
+
+    GET /api/health
+
+Returns:
+
+    {"status": "ok"}
+
+User routes
+
+    POST /api/users
+    GET  /api/users
+    GET  /api/users/{user_id}
+
+Ticket routes
+
+    POST  /api/tickets
+    GET   /api/tickets
+    GET   /api/tickets/{ticket_id}
+    PATCH /api/tickets/{ticket_id}
+
+Status filtering:
+
+    GET /api/tickets?status=open
+
+Message routes
+
+    POST /api/tickets/{ticket_id}/messages
+    GET  /api/tickets/{ticket_id}/messages
+
+Important validation added
+
+    Duplicate user emails return 409 Conflict.
+    Missing users return 404 Not Found.
+    Missing tickets return 404 Not Found.
+    Missing senders return 404 Not Found.
+
+Human-in-the-loop design
+
+The message model supports:
+
+    is_ai_generated
+
+For now this can mark AI-created suggestions.
+In the MVP, AI should suggest replies, but a human should approve the final response.

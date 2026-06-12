@@ -1,0 +1,70 @@
+OpenAI Config and Client
+------------------------
+
+Environment variables
+
+Updated:
+
+    backend/.env.example
+
+Added:
+
+    OPENAI_MODEL=gpt-5.5
+
+Current example:
+
+    DATABASE_URL=postgresql://admin:password@localhost:5432/support_ai
+    OPENAI_API_KEY=your_key_here
+    OPENAI_MODEL=gpt-5.5
+
+Config
+
+Updated:
+
+    backend/app/core/config.py
+
+Added:
+
+    openai_model
+
+Why?
+
+Model choice should be configuration, not hardcoded deep inside feature code.
+
+This lets us change the model later without rewriting routes or services.
+
+OpenAI client wrapper
+
+Created:
+
+    backend/app/ai/client.py
+
+Purpose:
+
+    create OpenAI client
+    read OPENAI_API_KEY from settings
+    raise a clear app-specific error if the key is missing
+
+Why not create the client inside every endpoint?
+
+Centralizing the client makes it easier to add later:
+    retries
+    timeouts
+    tracing
+    request metadata
+    provider switching
+
+Missing API key behavior
+
+If OPENAI_API_KEY is not configured, the app raises:
+
+    OpenAIConfigurationError
+
+The API layer converts that into:
+
+    503 Service Unavailable
+
+Why 503?
+
+The backend is running, but the AI provider is not configured.
+That is a temporary service configuration issue, not a bad user request.

@@ -1,0 +1,108 @@
+Database Models
+---------------
+
+Created model files:
+
+    backend/app/models/enums.py
+    backend/app/models/user.py
+    backend/app/models/ticket.py
+    backend/app/models/message.py
+    backend/app/models/ai_log.py
+
+Enums
+
+We created controlled values for:
+
+    user roles
+    ticket status
+    ticket priority
+    ticket category
+
+Why enums?
+
+They prevent inconsistent strings like:
+
+    High
+    high priority
+    urgent-ticket
+
+Production systems need predictable values.
+
+User model
+
+Table:
+
+    users
+
+Fields:
+
+    id
+    name
+    email
+    role
+    created_at
+
+Ticket model
+
+Table:
+
+    tickets
+
+Fields:
+
+    id
+    title
+    description
+    status
+    priority
+    category
+    customer_id
+    assigned_to
+    created_at
+    updated_at
+
+Message model
+
+Table:
+
+    messages
+
+Fields:
+
+    id
+    ticket_id
+    sender_id
+    content
+    is_ai_generated
+    created_at
+
+Why messages?
+
+A ticket is not just one text field.
+Real support happens as a thread of messages.
+
+AI log model
+
+Table:
+
+    ai_logs
+
+Fields:
+
+    id
+    ticket_id
+    prompt
+    response
+    tokens_used
+    latency_ms
+    created_at
+
+Why AI logs matter
+
+AI logs are critical for:
+    debugging
+    cost tracking
+    prompt versioning
+    latency analysis
+    hallucination investigation
+    future evals

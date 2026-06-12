@@ -1,0 +1,56 @@
+Manual Testing With Real OpenAI
+-------------------------------
+
+Before testing AI endpoints manually, make sure the backend has an API key.
+
+Create:
+
+    backend/.env
+
+Example:
+
+    DATABASE_URL=sqlite:///C:/Users/priye/Documents/workspace/ai-support-plaform/backend/support_ai.db
+    OPENAI_API_KEY=your_real_key_here
+    OPENAI_MODEL=gpt-5.5
+
+Run backend from project root:
+
+    backend\venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend
+
+Open Swagger:
+
+    http://127.0.0.1:8000/docs
+
+Manual flow
+
+1. Create customer
+
+    POST /api/users
+
+2. Create ticket
+
+    POST /api/tickets
+
+3. Add customer message
+
+    POST /api/tickets/{ticket_id}/messages
+
+4. Suggest reply
+
+    POST /api/ai/suggest-reply
+
+5. Classify ticket
+
+    POST /api/ai/classify-ticket
+
+6. Summarize ticket
+
+    POST /api/ai/summarize-ticket
+
+Important cost note
+
+These endpoints call the real OpenAI API when OPENAI_API_KEY is configured.
+That may use paid API credits.
+
+For development tests, use pytest mocks.
+For manual AI behavior testing, use Swagger with real tickets.

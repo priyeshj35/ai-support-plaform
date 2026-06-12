@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+backend/venv/
+backend/.env
+backend/*.db
+support_ai.db
+
+.env
+.DS_Store

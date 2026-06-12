@@ -1,0 +1,71 @@
+Testing AI Without Real API Calls
+---------------------------------
+
+Created:
+
+    backend/tests/conftest.py
+    backend/tests/test_ai_routes.py
+
+Why mock OpenAI?
+
+Tests should be:
+    fast
+    repeatable
+    free to run
+    independent of network
+    independent of API keys
+
+Calling the real OpenAI API in unit or smoke tests would make tests:
+    slower
+    more expensive
+    flaky when offline
+    dependent on account configuration
+
+Test setup
+
+conftest.py creates:
+
+    in-memory SQLite database
+    FastAPI TestClient
+    dependency override for get_db
+
+This lets every test run with a clean database.
+
+Fake OpenAI client
+
+test_ai_routes.py uses:
+
+    FakeOpenAIClient
+    FakeResponsesResource
+    FakeResponse
+
+These fake the behavior we need:
+    response.output_text
+    response.usage.total_tokens
+
+Tests added
+
+    test_ai_reply_suggestion_logs_response
+    test_ai_classification_updates_ticket
+    test_ai_summary_logs_response
+    test_ai_endpoint_reports_missing_openai_key
+
+What the tests prove
+
+    AI endpoints are registered.
+    Ticket context can be built.
+    AI logs are created.
+    Classification updates ticket category and priority.
+    Missing API key returns 503.
+
+Run tests from project root:
+
+    backend\venv\Scripts\python.exe -m pytest backend\tests -q
+
+Run tests from backend folder:
+
+    venv\Scripts\python.exe -m pytest tests -q
+
+Expected:
+
+    5 passed

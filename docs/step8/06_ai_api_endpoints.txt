@@ -1,0 +1,107 @@
+AI API Endpoints
+----------------
+
+Created:
+
+    backend/app/api/routes/ai.py
+
+Registered in:
+
+    backend/app/api/router.py
+
+All AI routes use:
+
+    /api/ai
+
+1. Suggest reply
+
+Endpoint:
+
+    POST /api/ai/suggest-reply
+
+Body:
+
+    {
+      "ticket_id": 1
+    }
+
+Response:
+
+    {
+      "ticket_id": 1,
+      "suggestion": "...",
+      "ai_log_id": 1,
+      "tokens_used": 42,
+      "latency_ms": 1200
+    }
+
+Important:
+
+This only suggests a reply.
+It does not send anything to the customer.
+
+2. Classify ticket
+
+Endpoint:
+
+    POST /api/ai/classify-ticket
+
+Body:
+
+    {
+      "ticket_id": 1
+    }
+
+Response:
+
+    {
+      "ticket_id": 1,
+      "category": "technical",
+      "priority": "high",
+      "sentiment": "frustrated",
+      "reasoning": "...",
+      "ai_log_id": 2,
+      "tokens_used": 42,
+      "latency_ms": 1100
+    }
+
+Side effect:
+
+    updates ticket.category
+    updates ticket.priority
+
+3. Summarize ticket
+
+Endpoint:
+
+    POST /api/ai/summarize-ticket
+
+Body:
+
+    {
+      "ticket_id": 1
+    }
+
+Response:
+
+    {
+      "ticket_id": 1,
+      "summary": "...",
+      "ai_log_id": 3,
+      "tokens_used": 42,
+      "latency_ms": 900
+    }
+
+Error behavior
+
+Missing ticket:
+
+    404 Not Found
+
+Missing OPENAI_API_KEY:
+
+    503 Service Unavailable
+
+OpenAI provider failure:
+
+    502 Bad Gateway

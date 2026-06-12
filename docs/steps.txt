@@ -1,16 +1,41 @@
-STEP 1 — Define the MVP
+STEP 1 - Define the MVP
 We need a small but realistic first version.
 
-Step 2 — Local Development Setup
-Backend and Frontend base Setup
+Step 2 - Local Development Setup
+Backend and frontend base setup.
 
 Step 3 - First Backend Application
-Fast API code and Backend Server
+FastAPI code and backend server.
 
-STEP 4 — Setup PostgreSQL
-Using Docker for PostgreSQL
+STEP 4 - Setup PostgreSQL
+Using Docker for PostgreSQL.
 
-STEP 5 — Environment Variables
-Base OpenAI API key and DB URL
+STEP 5 - Environment Variables
+Base OpenAI API key and DB URL.
 
-STEP 6 — Database Connection Layer
+STEP 6 - Database Connection Layer
+SQLAlchemy engine, sessions, and app database base.
+
+STEP 7 - Backend Foundation
+Real backend structure, database models, schemas, and CRUD APIs.
+
+Includes:
+    User, Ticket, Message, and AI log models
+    Pydantic schemas
+    API routes for users, tickets, and messages
+    Docker PostgreSQL setup
+    .env example
+    pytest smoke test
+    verification and manual testing docs
+
+STEP 8 - First AI Integration Layer
+OpenAI Responses API service boundary and first AI endpoints.
+
+Includes:
+    OpenAI client wrapper
+    support assistant prompts
+    reply suggestion endpoint
+    ticket classification endpoint
+    ticket summary endpoint
+    AI logs for every AI call
+    mocked tests that do not call OpenAI

@@ -1,0 +1,95 @@
+Backend Dependencies and Environment
+------------------------------------
+
+What we added
+
+backend/requirements.txt
+
+    fastapi
+    uvicorn[standard]
+    sqlalchemy
+    psycopg2-binary
+    python-dotenv
+    pydantic
+    pydantic-settings
+    email-validator
+    openai
+    pytest
+
+Why each dependency exists
+
+    fastapi
+        Web framework for building typed APIs.
+
+    uvicorn[standard]
+        ASGI server used to run FastAPI locally.
+
+    sqlalchemy
+        ORM and database toolkit.
+
+    psycopg2-binary
+        PostgreSQL driver for SQLAlchemy.
+
+    python-dotenv
+        Loads local .env files during development.
+
+    pydantic
+        Request and response validation.
+
+    pydantic-settings
+        Typed app configuration from environment variables.
+
+    email-validator
+        Required for Pydantic EmailStr validation.
+
+    openai
+        OpenAI Python SDK, used in later AI integration steps.
+
+    pytest
+        Test runner used for repeatable backend verification.
+
+Environment file
+
+We created:
+
+    backend/.env.example
+
+Example:
+
+    DATABASE_URL=postgresql://admin:password@localhost:5432/support_ai
+    OPENAI_API_KEY=your_key_here
+
+How to use it
+
+Copy the example file:
+
+    backend/.env.example -> backend/.env
+
+Then replace:
+
+    OPENAI_API_KEY=your_key_here
+
+with your real key when we start AI integration.
+
+Important rule
+
+Never commit backend/.env.
+It can contain secrets.
+
+Important path detail
+
+The backend loads:
+
+    backend/.env
+
+using an absolute path derived from backend/app/core/config.py.
+
+Why?
+
+The server can be started from different folders.
+For example:
+
+    project root
+    backend folder
+
+Using the backend folder explicitly prevents the app from accidentally reading the wrong .env file.
